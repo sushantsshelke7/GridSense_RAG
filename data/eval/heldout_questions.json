@@ -1,0 +1,66 @@
+{
+  "answerable": [
+    {
+      "question": "How frequently should we visit each distribution unit for a routine physical check?",
+      "gold": [
+        "GUIDE-01-v1.0-1.1"
+      ]
+    },
+    {
+      "question": "During a routine equipment check, if the oil gauge is showing a level below the minimum mark, what should we do?",
+      "gold": [
+        "GUIDE-01-v1.0-1.2",
+        "GUIDE-01-v1.0-3.T1"
+      ]
+    },
+    {
+      "question": "When someone calls about a power problem, what details should I collect, and what should I do if they mention sparks or smoke?",
+      "gold": [
+        "SOP-01-v1.0-2.1",
+        "SOP-01-v1.0-2.2"
+      ]
+    },
+    {
+      "question": "The line has tripped, but nobody has reported anything dangerous. After how long can I try turning it back on manually, and whose permission do I need?",
+      "gold": [
+        "SOP-02-v2.0-3.1"
+      ]
+    },
+    {
+      "question": "A resident reports a broken wire lying across the road. What should I tell people nearby, and can we turn the supply back on before the repair team confirms everything is safe?",
+      "gold": [
+        "SOP-03-v1.1-1.1",
+        "SOP-03-v1.1-2.1",
+        "SOP-03-v1.1-4.1"
+      ]
+    },
+    {
+      "question": "At what percentage of its rated capacity should we first get an alert, and when does the team actually need to take action?",
+      "gold": [
+        "SOP-05-v1.0-1.1",
+        "SOP-05-v1.0-1.2"
+      ]
+    },
+    {
+      "question": "If we are planning to cut power for maintenance, how much advance warning should ordinary households and hospitals receive?",
+      "gold": [
+        "SOP-06-v1.0-2.1",
+        "SOP-06-v1.0-2.2"
+      ]
+    },
+    {
+      "question": "During the yearly inspection of the equipment, which parts need to be checked using a heat-scanning device?",
+      "gold": [
+        "GUIDE-01-v1.0-2.1"
+      ]
+    }
+  ],
+  "unanswerable": [
+    "How long does each residential area stay switched off during a load-shedding rotation?",
+    "What type of oil should be used to top up a transformer with a low oil level?",
+    "What happens to the customer's connection if tampering is confirmed at the re-inspection after 30 days?",
+    "What phone number should the control room call to report a fire or electrical accident to the fire department?",
+    "How many people must be present in a line patrol team before they can be sent out?",
+    "If a customer receives an incorrect electricity bill, what is the maximum compensation they can claim for the delay in resolving their complaint?"
+  ]
+}
