@@ -3,3 +3,4 @@ __pycache__/
 .env
 *.faiss
 scripts/pdf_dump.txt
+.pytest_cache/
