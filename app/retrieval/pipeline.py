@@ -26,20 +26,26 @@ class Retrieval:
 class KnowledgeRetriever:
     def __init__(self, chunks_path: str = "data/chunks.jsonl", pool: int = 10, rewriter=None):
         chunks = load_chunks(chunks_path)
+        self.chunks = chunks
         self.hybrid = HybridRetriever(DenseIndex(chunks), BM25Index(chunks))
         self.reranker = Reranker()
         self.pool = pool
         self.rewriter = rewriter   # optional: callable(question) -> rewritten query
 
+    def build_hybrid(self, chunks: list[dict]) -> HybridRetriever:
+        """Build a new index WITHOUT touching the live one (reuses the loaded embedding model)."""
+        return HybridRetriever(DenseIndex(chunks, model=self.hybrid.dense.model), BM25Index(chunks))
+
     def retrieve(self, query: str, k: int = 3, status: str | None = "current") -> Retrieval:
-        shortlist = self.hybrid.search(query, k=self.pool, status=status)
+        hybrid = self.hybrid   # read once: a document upload may swap the index at any moment
+        shortlist = hybrid.search(query, k=self.pool, status=status)
         queries, rewritten = [query], None
         if self.rewriter:
             rw = self.rewriter(query)
             if rw != query:
                 rewritten = rw
                 queries.append(rw)
-                extra = self.hybrid.search(rw, k=self.pool, status=status)
+                extra = hybrid.search(rw, k=self.pool, status=status)
                 shortlist = rrf_fuse([shortlist, extra], top_k=self.pool)
         chunks = [c for c, _ in shortlist]
         if not chunks:

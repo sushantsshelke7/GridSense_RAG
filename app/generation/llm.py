@@ -1,7 +1,10 @@
-"""LLM interface: a fake for tests, plus Groq and Gemini implementations."""
+"""LLM interface: a fake for tests, Groq and Gemini implementations, and a disk cache for evaluation."""
+import hashlib
+import json
 import os
 import re
 import time
+from pathlib import Path
 from typing import Protocol
 
 from dotenv import load_dotenv
@@ -65,6 +68,8 @@ class GroqLLM:
                     wait = float(r.headers.get("retry-after", ""))
                 except ValueError:
                     wait = 2 ** (attempt + 1)
+                if wait > 60:   # a daily/hourly quota, not a short burst: retrying is pointless
+                    raise RuntimeError(f"Groq rate limit, retry in about {wait:.0f}s: {r.text[:250]}")
                 time.sleep(min(wait, 30))
                 continue
             if not r.ok:
@@ -105,6 +110,39 @@ class GeminiLLM:
                 if e.code not in self.RETRY_CODES or attempt == self.max_retries - 1:
                     raise
                 time.sleep(2 ** (attempt + 1))
+
+
+class CachedLLM:
+    """Wraps any LLM and remembers replies on disk. For EVALUATION scripts only.
+    Same model + same prompt -> same reply, so reruns are free, resumable and reproducible.
+    Delete data/cache/ to measure run-to-run variation or after changing the model."""
+
+    def __init__(self, inner, path="data/cache/llm_cache.jsonl"):
+        self.inner = inner
+        self.model = getattr(inner, "model", type(inner).__name__)
+        self.path = Path(path)
+        self.hits = self.misses = 0
+        self._cache: dict = {}
+        if self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    rec = json.loads(line)
+                    self._cache[rec["key"]] = rec["reply"]
+
+    def complete(self, system: str, user: str) -> str:
+        effort = os.getenv("LLM_REASONING_EFFORT", "")
+        key = hashlib.sha256("\x00".join([str(self.model), effort, system, user]).encode("utf-8")).hexdigest()
+        if key in self._cache:
+            self.hits += 1
+            return self._cache[key]
+        reply = self.inner.complete(system, user)
+        self.misses += 1
+        if reply:   # never remember an empty reply
+            self._cache[key] = reply
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"key": key, "reply": reply}, ensure_ascii=False) + "\n")
+        return reply
 
 
 def make_llm() -> LLM:

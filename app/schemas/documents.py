@@ -9,3 +9,12 @@ class DocumentOut(BaseModel):
     effective_date: str
     source_file: str
     chunks: int
+
+
+class IngestOut(BaseModel):
+    doc_id: str
+    version: str
+    status: str
+    chunks: int
+    replaced: bool
+    superseded_versions: list[str]

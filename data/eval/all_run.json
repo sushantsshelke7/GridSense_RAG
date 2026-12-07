@@ -1,0 +1,893 @@
+[
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "How long can a rural area wait for supply restoration after a feeder trip?",
+    "zone": "answer",
+    "score": 7.57,
+    "refused": false,
+    "notes": [],
+    "answer": "A rural area may be expected to have supply restored within 5 hours according to the internal target, and the maximum permitted restoration time is 6 hours[1][2]",
+    "gold": [
+      "SOP-02-v2.0-5.1",
+      "STD-01-v1.0-1.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "How many complaints within 20 minutes make a probable feeder outage?",
+    "zone": "answer",
+    "score": 8.23,
+    "refused": false,
+    "notes": [],
+    "answer": "Five or more complaints received from the same feeder area within a 20‑minute window are treated as a probable feeder‑level outage [1].",
+    "gold": [
+      "SOP-01-v1.0-4.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "What is the maximum earthing resistance for a transformer?",
+    "zone": "answer",
+    "score": 7.0,
+    "refused": false,
+    "notes": [],
+    "answer": "The guide specifies that the earthing resistance for a transformer should be kept below 5 Ω, so the maximum allowable value is 5 Ω. [1]",
+    "gold": [
+      "GUIDE-01-v1.0-4.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "How many inspections can a team complete per day?",
+    "zone": "answer",
+    "score": 7.88,
+    "refused": false,
+    "notes": [],
+    "answer": "A team can complete up to 8 inspections per day. [1]",
+    "gold": [
+      "SOP-04-v1.0-2.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "What should I check before assuming a low-use meter is tampered?",
+    "zone": "answer",
+    "score": 7.24,
+    "refused": false,
+    "notes": [],
+    "answer": "Check the occupancy records first before assuming tampering. [1]",
+    "gold": [
+      "SOP-04-v1.0-3.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "How far should people stay away from a fallen wire?",
+    "zone": "answer",
+    "score": 3.61,
+    "refused": false,
+    "notes": [],
+    "answer": "People should stay at least 10 metres away from a fallen wire. [1]",
+    "gold": [
+      "SOP-03-v1.1-2.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "How early must load shedding be announced?",
+    "zone": "answer",
+    "score": 8.24,
+    "refused": false,
+    "notes": [],
+    "answer": "Load shedding must be announced at least 30 minutes before it starts, except in an emergency [1]. Additionally, affected consumers must be notified at least 48 hours in advance [5].",
+    "gold": [
+      "SOP-05-v1.0-4.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "Which customers are never subject to load shedding?",
+    "zone": "answer",
+    "score": 5.02,
+    "refused": false,
+    "notes": [],
+    "answer": "Hospitals, water pumping stations and emergency services are never shed. [1]",
+    "gold": [
+      "SOP-05-v1.0-3.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "How much notice must critical facilities get before planned maintenance?",
+    "zone": "answer",
+    "score": 8.25,
+    "refused": false,
+    "notes": [],
+    "answer": "Critical facilities must be notified at least 7 days in advance before planned maintenance. [1]",
+    "gold": [
+      "SOP-06-v1.0-2.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "What action is needed when a thermal scan shows a hotspot?",
+    "zone": "answer",
+    "score": 7.24,
+    "refused": false,
+    "notes": [],
+    "answer": "Tighten or replace the lug. [1]",
+    "gold": [
+      "GUIDE-01-v1.0-3.T3"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "Within how many working days must a billing complaint be resolved?",
+    "zone": "answer",
+    "score": 9.71,
+    "refused": false,
+    "notes": [],
+    "answer": "Billing complaints must be resolved within 15 working days. [1]",
+    "gold": [
+      "STD-01-v1.0-2.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "Is automatic re-energisation allowed on urban feeders?",
+    "zone": "answer",
+    "score": 9.03,
+    "refused": false,
+    "notes": [],
+    "answer": "No. Automatic re‑energisation is no longer used on feeders in urban areas [1]",
+    "gold": [
+      "SOP-02-v2.0-3.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "At what loading percentage is a transformer alert raised?",
+    "zone": "answer",
+    "score": 8.62,
+    "refused": false,
+    "notes": [],
+    "answer": "A transformer alert is raised when its loading reaches 80 percent of its rating [1].",
+    "gold": [
+      "SOP-05-v1.0-1.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "Who must be named in the record when a dispatch is approved?",
+    "zone": "answer",
+    "score": 7.02,
+    "refused": false,
+    "notes": [],
+    "answer": "The record must include the name of the person who approved the dispatch [1]",
+    "gold": [
+      "SOP-01-v1.0-7.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "What is the target crew arrival time in rural areas for a safety hazard?",
+    "zone": "answer",
+    "score": 9.58,
+    "refused": false,
+    "notes": [],
+    "answer": "The target crew arrival time in rural areas for a safety hazard is 90 minutes [1].",
+    "gold": [
+      "SOP-03-v1.1-3.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "What is the deadline to bring supply back in a rural area?",
+    "zone": "answer",
+    "score": 3.37,
+    "refused": false,
+    "notes": [],
+    "answer": "The maximum permitted time to restore supply in a rural area is 6 hours[1].  \nThe internal target to restore supply in a rural area is 5 hours[2].",
+    "gold": [
+      "SOP-02-v2.0-5.1",
+      "STD-01-v1.0-1.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "A customer says a live wire is down on the road. What do we tell them?",
+    "zone": "answer",
+    "score": 0.9,
+    "refused": false,
+    "notes": [],
+    "answer": "Tell the caller to keep everyone at least 10 metres away and not to touch the wire or anything in contact with it. [2]",
+    "gold": [
+      "SOP-03-v1.1-2.1"
+    ],
+    "rank": 2,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "We suspect electricity theft at a house. What do we do before the visit?",
+    "zone": "check",
+    "score": -0.5,
+    "refused": false,
+    "notes": [],
+    "answer": "Before going to the site, review the meter’s consumption history and compare it with similar consumers, and check occupancy records to determine whether a very low‑use meter might simply be vacant rather than tampered. [1][2]",
+    "gold": [
+      "SOP-04-v1.0-3.1",
+      "SOP-04-v1.0-3.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "Who gets switched off last when demand is too high?",
+    "zone": "answer",
+    "score": 4.62,
+    "refused": false,
+    "notes": [],
+    "answer": "Residential areas are the last to be switched off, after non‑critical industrial and commercial loads have been shed. [1]",
+    "gold": [
+      "SOP-05-v1.0-3.1",
+      "SOP-05-v1.0-3.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": false
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "If nobody is home during an inspection, what should the team do?",
+    "zone": "check",
+    "score": -5.49,
+    "refused": false,
+    "notes": [],
+    "answer": "If the customer is absent, the team should record “access denied” and re‑book the appointment; they must not force entry. [3]",
+    "gold": [
+      "SOP-04-v1.0-4.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "How soon must customers be told that planned work has been called off?",
+    "zone": "answer",
+    "score": 5.59,
+    "refused": true,
+    "notes": [
+      "answer not supported by its citations: they must also receive notice at least 48 hours in advance."
+    ],
+    "answer": "I cannot find this in the provided documents.",
+    "gold": [
+      "SOP-06-v1.0-3.1"
+    ],
+    "rank": 1,
+    "cites_any": false,
+    "cites_all": false
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "What do we do with a complaint that arrives during a notified shutdown?",
+    "zone": "answer",
+    "score": 5.5,
+    "refused": false,
+    "notes": [],
+    "answer": "Complaints that come in while a notified planned outage is in effect are simply acknowledged and tied to the planned work; they are not dispatched as faults. [1]",
+    "gold": [
+      "SOP-06-v1.0-3.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "Can the feeder be re-energised automatically after a trip?",
+    "zone": "answer",
+    "score": 7.34,
+    "refused": false,
+    "notes": [],
+    "answer": "No. Automatic re‑energisation is no longer used on feeders in urban areas[1].",
+    "gold": [
+      "SOP-02-v2.0-3.2",
+      "SOP-02-v2.0-3.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": false
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "ans",
+    "question": "Are SOP-02's restoration times tighter than the regulatory limit?",
+    "zone": "answer",
+    "score": 5.28,
+    "refused": false,
+    "notes": [],
+    "answer": "Yes, SOP‑02’s internal restoration‑time targets are stricter than the maximum times allowed by the regulatory standard STD‑01. [1]",
+    "gold": [
+      "SOP-02-v2.0-5.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "una",
+    "question": "What is the penalty for meter tampering?",
+    "zone": "check",
+    "score": -0.45,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "una",
+    "question": "What is the electricity tariff per unit?",
+    "zone": "refuse",
+    "score": -11.3,
+    "refused": true,
+    "notes": [
+      "evidence too weak"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "una",
+    "question": "How often should substations be repainted?",
+    "zone": "check",
+    "score": -7.91,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "una",
+    "question": "How do I apply for a new connection?",
+    "zone": "refuse",
+    "score": -9.41,
+    "refused": true,
+    "notes": [
+      "evidence too weak"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "una",
+    "question": "How much does a replacement meter cost?",
+    "zone": "check",
+    "score": -8.58,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "una",
+    "question": "How many crews are available in the north zone right now?",
+    "zone": "check",
+    "score": -6.51,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "una",
+    "question": "Who is the shift engineer on duty tonight?",
+    "zone": "check",
+    "score": -2.73,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "dev (tuned on, optimistic)",
+    "kind": "una",
+    "question": "What fine does a customer pay if tampering is confirmed?",
+    "zone": "check",
+    "score": -0.69,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "ans",
+    "question": "How frequently should we visit each distribution unit for a routine physical check?",
+    "zone": "answer",
+    "score": 2.07,
+    "refused": false,
+    "notes": [],
+    "answer": "Inspect each distribution transformer every 6 months. [1]",
+    "gold": [
+      "GUIDE-01-v1.0-1.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "ans",
+    "question": "During a routine equipment check, if the oil gauge is showing a level below the minimum mark, what should we do?",
+    "zone": "answer",
+    "score": 2.61,
+    "refused": false,
+    "notes": [],
+    "answer": "If the oil gauge reads below the minimum mark, the procedure is to top up the oil and then locate any leak. [1]",
+    "gold": [
+      "GUIDE-01-v1.0-1.2",
+      "GUIDE-01-v1.0-3.T1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": false
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "ans",
+    "question": "When someone calls about a power problem, what details should I collect, and what should I do if they mention sparks or smoke?",
+    "zone": "check",
+    "score": -2.52,
+    "refused": true,
+    "notes": [
+      "answer not supported by its citations: Any such unsafe report must be handled under SOP‑03, which requires that a crew be dispatched within 15 minutes of the report."
+    ],
+    "answer": "I cannot find this in the provided documents.",
+    "gold": [
+      "SOP-01-v1.0-2.1",
+      "SOP-01-v1.0-2.2"
+    ],
+    "rank": 1,
+    "cites_any": false,
+    "cites_all": false
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "ans",
+    "question": "The line has tripped, but nobody has reported anything dangerous. After how long can I try turning it back on manually, and whose permission do I need?",
+    "zone": "answer",
+    "score": 2.94,
+    "refused": false,
+    "notes": [],
+    "answer": "If no hazard has been reported, you may attempt a single manual re‑energisation after 5 minutes, but only with the shift engineer’s approval. [1]",
+    "gold": [
+      "SOP-02-v2.0-3.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "ans",
+    "question": "A resident reports a broken wire lying across the road. What should I tell people nearby, and can we turn the supply back on before the repair team confirms everything is safe?",
+    "zone": "check",
+    "score": -1.59,
+    "refused": false,
+    "notes": [],
+    "answer": "Tell the caller to keep everyone at least 10 metres away and not to touch the wire or anything in contact with it [5].  \n\nThe supply must not be re‑energised until it is confirmed safe: a fallen or damaged conductor is treated as live until the control room confirms it is isolated, and no feeder or transformer involved in a hazard may be re‑energised until the crew leader reports the site clear. A second re‑energisation is also prohibited until the patrol confirms the line is clear [1][2][3].",
+    "gold": [
+      "SOP-03-v1.1-1.1",
+      "SOP-03-v1.1-2.1",
+      "SOP-03-v1.1-4.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "ans",
+    "question": "At what percentage of its rated capacity should we first get an alert, and when does the team actually need to take action?",
+    "zone": "answer",
+    "score": 5.5,
+    "refused": false,
+    "notes": [],
+    "answer": "An alert should be raised when a transformer’s loading reaches 80 percent of its rating, and action is required when loading reaches 95 percent [2][1]",
+    "gold": [
+      "SOP-05-v1.0-1.1",
+      "SOP-05-v1.0-1.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "ans",
+    "question": "If we are planning to cut power for maintenance, how much advance warning should ordinary households and hospitals receive?",
+    "zone": "answer",
+    "score": 1.2,
+    "refused": false,
+    "notes": [],
+    "answer": "Ordinary households must be given at least 48 hours notice of a planned outage[3][5].  \nCritical facilities such as hospitals must be notified at least 7 days in advance[4].",
+    "gold": [
+      "SOP-06-v1.0-2.1",
+      "SOP-06-v1.0-2.2"
+    ],
+    "rank": null,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "ans",
+    "question": "During the yearly inspection of the equipment, which parts need to be checked using a heat-scanning device?",
+    "zone": "check",
+    "score": -2.92,
+    "refused": true,
+    "notes": [
+      "model declined to answer"
+    ],
+    "answer": "I cannot find this in the provided documents.",
+    "gold": [
+      "GUIDE-01-v1.0-2.1"
+    ],
+    "rank": 1,
+    "cites_any": false,
+    "cites_all": false
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "una",
+    "question": "How long does each residential area stay switched off during a load-shedding rotation?",
+    "zone": "answer",
+    "score": 2.8,
+    "refused": true,
+    "notes": [
+      "model declined to answer"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "una",
+    "question": "What type of oil should be used to top up a transformer with a low oil level?",
+    "zone": "answer",
+    "score": 3.63,
+    "refused": true,
+    "notes": [
+      "model declined to answer"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "una",
+    "question": "What happens to the customer's connection if tampering is confirmed at the re-inspection after 30 days?",
+    "zone": "answer",
+    "score": 3.64,
+    "refused": true,
+    "notes": [
+      "model declined to answer"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "una",
+    "question": "What phone number should the control room call to report a fire or electrical accident to the fire department?",
+    "zone": "answer",
+    "score": 3.08,
+    "refused": true,
+    "notes": [
+      "model declined to answer"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "una",
+    "question": "How many people must be present in a line patrol team before they can be sent out?",
+    "zone": "check",
+    "score": -4.63,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 1 (seen)",
+    "kind": "una",
+    "question": "If a customer receives an incorrect electricity bill, what is the maximum compensation they can claim for the delay in resolving their complaint?",
+    "zone": "check",
+    "score": -2.41,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "ans",
+    "question": "If there is an unexpected power cut in a city, what is the longest time allowed to get the supply back according to the official standard?",
+    "zone": "answer",
+    "score": 5.96,
+    "refused": false,
+    "notes": [],
+    "answer": "The official standard (STD‑01) permits up to 3 hours to restore supply after an unplanned outage in an urban area[1]",
+    "gold": [
+      "STD-01-v1.0-1.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "ans",
+    "question": "A customer reports a dangerous electrical situation. How quickly does the team need to respond, and how soon must the complaint be acknowledged?",
+    "zone": "answer",
+    "score": 1.31,
+    "refused": false,
+    "notes": [],
+    "answer": "The team must respond to a safety‑hazard report within 15 minutes, and the complaint must be acknowledged within 10 minutes[3][1][2]",
+    "gold": [
+      "STD-01-v1.0-3.1",
+      "STD-01-v1.0-2.1"
+    ],
+    "rank": 2,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "ans",
+    "question": "Two calls come in at once: a hospital with no supply and a wire down on a road. Which one do we deal with first, and what comes after that?",
+    "zone": "check",
+    "score": -1.77,
+    "refused": true,
+    "notes": [
+      "answer not supported by its citations: The claim that the wire‑down report is a safety‑hazard situation and must be addressed first is not stated in the cited passages."
+    ],
+    "answer": "I cannot find this in the provided documents.",
+    "gold": [
+      "SOP-01-v1.0-5.1"
+    ],
+    "rank": 1,
+    "cites_any": false,
+    "cites_all": false
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "ans",
+    "question": "Before opening a meter box during an inspection, which parts should I take photographs of?",
+    "zone": "answer",
+    "score": 0.37,
+    "refused": false,
+    "notes": [],
+    "answer": "Photograph the seals, the terminals, and the display before touching anything. [1]",
+    "gold": [
+      "SOP-04-v1.0-4.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "ans",
+    "question": "After checking a meter, how soon must I update the inspection result, and do I need to mention who carried out the visit?",
+    "zone": "answer",
+    "score": 0.9,
+    "refused": false,
+    "notes": [],
+    "answer": "The inspection result must be entered in the inspection system within 24 hours, and the inspector’s identity must be recorded on every inspection. [1][2]",
+    "gold": [
+      "SOP-04-v1.0-5.2",
+      "SOP-04-v1.0-6.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "ans",
+    "question": "If we find that a meter has actually been interfered with, when should we visit that property again?",
+    "zone": "answer",
+    "score": 4.67,
+    "refused": false,
+    "notes": [],
+    "answer": "Re‑inspect the property 30 days after confirming the meter has been interfered with. [1]",
+    "gold": [
+      "SOP-04-v1.0-6.1"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "ans",
+    "question": "A feeder restart attempt has failed. Who do we notify, and can we try restarting again straight away?",
+    "zone": "answer",
+    "score": 3.61,
+    "refused": false,
+    "notes": [],
+    "answer": "You must dispatch a line‑patrol crew and notify the control‑room supervisor [2]. You may not make a second re‑energisation attempt until the patrol confirms the line is clear [1].",
+    "gold": [
+      "SOP-02-v2.0-4.1",
+      "SOP-02-v2.0-4.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": true
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "ans",
+    "question": "On which days and at what hours is planned maintenance usually done, and what do we do with a complaint that comes in during such a shutdown?",
+    "zone": "answer",
+    "score": 4.55,
+    "refused": false,
+    "notes": [],
+    "answer": "The passages do not specify the days or hours when planned maintenance is normally performed. For a complaint received during a notified planned outage, the procedure is to acknowledge the complaint and link it to the planned work rather than dispatch it as a fault [5].",
+    "gold": [
+      "SOP-06-v1.0-1.1",
+      "SOP-06-v1.0-3.2"
+    ],
+    "rank": 1,
+    "cites_any": true,
+    "cites_all": false
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "una",
+    "question": "How many hours before an inspection visit must the customer be told about it?",
+    "zone": "answer",
+    "score": 1.48,
+    "refused": true,
+    "notes": [
+      "model declined to answer"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "una",
+    "question": "How much does the utility spend on average to send an inspection team to a customer's property?",
+    "zone": "check",
+    "score": -6.85,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "una",
+    "question": "How many inspectors are assigned to each meter inspection team?",
+    "zone": "answer",
+    "score": 5.45,
+    "refused": true,
+    "notes": [
+      "model declined to answer"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "una",
+    "question": "Who is the officer responsible for approving the weekly list of properties to be inspected?",
+    "zone": "check",
+    "score": -2.06,
+    "refused": true,
+    "notes": [
+      "evidence uncertain and no judge confirmed it"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  },
+  {
+    "set": "held-out 2 (seen)",
+    "kind": "una",
+    "question": "What is the phone number customers should call to report a faulty or bypassed electricity meter?",
+    "zone": "answer",
+    "score": 4.38,
+    "refused": true,
+    "notes": [
+      "model declined to answer"
+    ],
+    "answer": "I cannot find this in the provided documents."
+  }
+]
