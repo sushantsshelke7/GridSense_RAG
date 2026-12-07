@@ -1,0 +1,43 @@
+{
+  "answerable": [
+    {
+      "question": "If there is an unexpected power cut in a town, what is the longest time allowed to get the supply back according to the official standard?",
+      "gold": ["STD-01-v1.0-1.1"]
+    },
+    {
+      "question": "A customer reports a dangerous electrical situation. How quickly does the team need to respond, and how soon must the complaint be acknowledged?",
+      "gold": ["STD-01-v1.0-3.1", "STD-01-v1.0-2.1"]
+    },
+    {
+      "question": "If someone reports a problem with their electricity bill, how many working days do we get to sort it out?",
+      "gold": ["STD-01-v1.0-2.2"]
+    },
+    {
+      "question": "Before opening a meter box during an inspection, which parts should I take photographs of?",
+      "gold": ["SOP-04-v1.0-4.1"]
+    },
+    {
+      "question": "After checking a meter, how soon must I update the inspection result, and do I need to mention who carried out the visit?",
+      "gold": ["SOP-04-v1.0-5.2", "SOP-04-v1.0-6.2"]
+    },
+    {
+      "question": "If we find that a meter has actually been interfered with, when should we visit that property again?",
+      "gold": ["SOP-04-v1.0-6.1"]
+    },
+    {
+      "question": "For a power cut caused by a tripped feeder, what are the internal recovery time goals for a town, a semi-urban area and a village, and how do these compare with the official limits?",
+      "gold": ["SOP-02-v2.0-5.1", "SOP-02-v2.0-5.2"]
+    },
+    {
+      "question": "If scheduled maintenance work gets postponed, how much notice must we give customers before the originally planned start time?",
+      "gold": ["SOP-06-v1.0-3.1"]
+    }
+  ],
+  "unanswerable": [
+    "What financial penalty does a customer face if an inspection confirms that they have been stealing electricity?",
+    "How much does the utility spend on average to send an inspection team to a customer's property?",
+    "How many inspectors are assigned to each meter inspection team?",
+    "Who is the officer responsible for approving the weekly list of properties to be inspected?",
+    "What is the phone number customers should call to report a faulty or bypassed electricity meter?"
+  ]
+}
