@@ -16,6 +16,7 @@ def build_user_prompt(question: str, hits: list) -> str:
     blocks = []
     for n, (c, _score) in enumerate(hits, start=1):
         header = f'[{n}] {c["doc_id"]} v{c["version"]}, clause {c["clause"]}, page {c["page"]} ({c["status"]})'
-        blocks.append(f"{header}:\n{c['text']}")
+        text = c["text"].replace("<passages>", "").replace("</passages>", "")
+        blocks.append(f"{header}:\n{text}")
     passages = "<passages>\n" + "\n\n".join(blocks) + "\n</passages>"
     return f"{passages}\n\nQuestion: {question}"

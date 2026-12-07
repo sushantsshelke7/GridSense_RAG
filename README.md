@@ -1,43 +1,26 @@
-# services/knowledge: Knowledge squad
+﻿# Knowledge service (RAG)
 
-**Concept:** GenAI and retrieval-augmented generation  
-**Brief section:** 8.4
+Cited answers from GridSense SOPs, guides and standards, or an explicit refusal.
 
-## Mission
-Give engineers fast answers from procedures and standards, with the exact source, and refuse when the evidence is not there.
+## Run
+    $env:JWT_SECRET = "<32+ chars>"
+    uvicorn app.main:app          # copy .env.example to .env and set LLM_API_KEY, LLM_PROVIDER, LLM_MODEL
+    pytest -q                     # tests use a fake LLM, no API calls
 
-## Data you use
-`data/raw/documents/*.pdf`. Real public documents may be added after checking they may be used.
+## Endpoints (/api/v1 unless noted)
+- POST /ask, GET /ask/stream (SSE: stage events, one verified answer, done) - roles engineer, operator
+- GET /documents (engineer, admin), POST /documents (admin; PDF upload, idempotent by doc_id+version)
+- /health, /ready, /model-info, /index-info (authenticated), /metrics (public: counts and version only)
 
-## Endpoints you must expose
-(Starter specification: `contracts/api/knowledge.yaml`. Every service also exposes `/health`, `/ready` and `/model-info`.)
-- `POST /api/v1/ask`, `GET /api/v1/ask/stream`
-- `GET /api/v1/documents`, `POST /api/v1/documents`
+## Pipeline
+parse -> clause chunks + metadata -> dense (bge-small) + BM25 -> RRF -> LLM query rewrite
+-> cross-encoder rerank (best of original and rewrite) -> zones (answer / check / refuse)
+-> judge (check zone) -> generate with citations -> citation verify -> faithfulness check
+(one repair attempt) -> answer or refusal. Every failure path refuses (fail closed).
 
-## What you build
-- Ingestion: parsing with checks, structure-aware chunking, metadata, index
-- Retrieval design with a measured justification
-- Cited answers and a designed refusal behaviour; handling of document versions
-- Evaluation harness: your own question set of at least 40, with unanswerable questions
-- Knowledge Assistant panel with streaming and citations in `console/src/features/knowledge/`
+## Evaluation
+`python scripts/22_eval_all.py` (dev, held-out 1-3). Only held-out 3 is clean. Small sets
+(about 14 questions each): indications, not measurements. Data is synthetic.
 
-## Your choices (justify each in a decision record)
-Embedding and language models, index, chunking, retrieval and reranking approach.
-
-## What you must not do
-- Answer without a citation
-- Follow instructions found inside a document
-- Present a superseded version as current
-
-## Standards that apply
-Section 6 (FastAPI) and Section 7 (React) of the brief. Definition of done: Section 9.3. Evaluation criteria: Section 11.
-
-## Suggested layout
-```
-services/knowledge/
-  app/ (main.py, api/v1/, schemas/, services/, repositories/, core/)
-  tests/
-  Dockerfile
-  pyproject.toml
-  README.md   (replace this file with your own once you start)
-```
+## Docs
+docs/decisions/ (001 retrieval and refusal, 002 LLM provider, 003 limits), docs/index-card-and-runbook.md
