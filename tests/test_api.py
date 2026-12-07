@@ -1,5 +1,5 @@
 import os
-
+os.environ["LLM_API_KEY"] = ""
 import jwt
 import pytest
 from fastapi.testclient import TestClient
