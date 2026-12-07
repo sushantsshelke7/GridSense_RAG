@@ -1,0 +1,77 @@
+import os
+
+import jwt
+import pytest
+from fastapi.testclient import TestClient
+
+os.environ["JWT_SECRET"] = "test-secret-not-for-production"
+
+from app.main import app  # noqa: E402  (imported after the env var is set)
+
+
+def token(role: str) -> dict:
+    t = jwt.encode({"sub": "tester", "role": role}, os.environ["JWT_SECRET"], algorithm="HS256")
+    return {"Authorization": f"Bearer {t}"}
+
+
+@pytest.fixture(scope="module")
+def client():
+    with TestClient(app) as c:    # the `with` runs the lifespan (loads models once)
+        yield c
+
+
+def test_health_is_public(client):
+    assert client.get("/health").status_code == 200
+
+
+def test_ready_when_loaded(client):
+    assert client.get("/ready").status_code == 200
+
+
+def test_ask_requires_token(client):
+    r = client.post("/api/v1/ask", json={"question": "How early must load shedding be announced?"})
+    assert r.status_code == 401
+    assert set(r.json()) == {"code", "message", "request_id"}
+
+
+def test_ask_rejects_wrong_role(client):
+    r = client.post("/api/v1/ask", json={"question": "How early must load shedding be announced?"},
+                    headers=token("admin"))
+    assert r.status_code == 403
+
+
+def test_ask_rejects_bad_input_with_envelope(client):
+    r = client.post("/api/v1/ask", json={"question": "hi"}, headers=token("engineer"))
+    assert r.status_code == 422
+    body = r.json()
+    assert body["code"] == "validation_error" and body["request_id"]
+
+
+def test_ask_answers_with_citation(client):
+    r = client.post("/api/v1/ask", json={"question": "How early must load shedding be announced?"},
+                    headers=token("engineer"))
+    assert r.status_code == 200
+    body = r.json()
+    assert not body["refused"]
+    assert body["citations"] and body["index_version"].startswith("chunks-")
+
+
+def test_ask_refuses_out_of_scope(client):
+    r = client.post("/api/v1/ask", json={"question": "How often should substations be repainted?"},
+                    headers=token("operator"))
+    assert r.status_code == 200
+    body = r.json()
+    assert body["refused"] and body["citations"] == []
+
+
+def test_unknown_route_uses_envelope(client):
+    r = client.get("/api/v1/nope")
+    assert r.status_code == 404
+    assert set(r.json()) == {"code", "message", "request_id"}
+
+
+def test_documents_lists_both_sop02_versions(client):
+    r = client.get("/api/v1/documents", headers=token("engineer"))
+    assert r.status_code == 200
+    sop02 = {d["version"]: d["status"] for d in r.json() if d["doc_id"] == "SOP-02"}
+    assert sop02 == {"1.0": "superseded", "2.0": "current"}

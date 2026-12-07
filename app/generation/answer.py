@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 
 from app.generation.llm import LLM, REFUSAL
 from app.generation.prompt import SYSTEM_PROMPT, build_user_prompt
-from app.generation.verify import CITE_RE, verify
+from app.generation.verify import CITE_RE, normalize_citations, verify
 
 
 @dataclass
@@ -43,7 +43,7 @@ def answer_question(retriever, llm: LLM, question: str, judge=None) -> Answer:
     if r.zone == "check" and (judge is None or not judge(question, r.hits)):
         return refuse("evidence uncertain and no judge confirmed it")  # fail closed
 
-    text = llm.complete(SYSTEM_PROMPT, build_user_prompt(question, r.hits))
+    text = normalize_citations(llm.complete(SYSTEM_PROMPT, build_user_prompt(question, r.hits)))
     check = verify(text, len(r.hits))
     if not check["ok"]:
         return refuse("generated answer failed verification: " + "; ".join(check["problems"]))

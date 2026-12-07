@@ -1,0 +1,11 @@
+from pydantic import BaseModel
+
+
+class DocumentOut(BaseModel):
+    doc_id: str
+    title: str
+    version: str
+    status: str
+    effective_date: str
+    source_file: str
+    chunks: int
