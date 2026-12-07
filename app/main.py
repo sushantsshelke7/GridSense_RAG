@@ -3,7 +3,9 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
-
+import time
+from fastapi import Request
+from app.core import metrics
 from app.api import health
 from app.api.v1 import router as v1_router
 from app.core.errors import register_error_handlers
@@ -40,6 +42,12 @@ def create_app() -> FastAPI:
     register_error_handlers(app)
     app.include_router(health.router)
     app.include_router(v1_router, prefix="/api/v1")
+    @app.middleware("http")
+    async def metrics_middleware(request: Request, call_next):
+        t = time.perf_counter()
+        response = await call_next(request)
+        metrics.record(request.url.path, response.status_code, time.perf_counter() - t)
+        return response
     return app
 
 

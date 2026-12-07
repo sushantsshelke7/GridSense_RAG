@@ -1,0 +1,65 @@
+{
+  "answerable": [
+    {
+      "question": "Before trying to turn power back on after a breaker drops out, what do we need to verify first under the current rules?",
+      "gold": [
+        "SOP-02-v2.0-2.2"
+      ]
+    },
+    {
+      "question": "When an overloaded transformer hits 95 percent and needs relief, what are the two steps we take in order to bring the demand down?",
+      "gold": [
+        "SOP-05-v1.0-2.1",
+        "SOP-05-v1.0-2.2"
+      ]
+    },
+    {
+      "question": "How quickly do we have to send a receipt message to someone who reports a fault, and when are we allowed to tell them when the power will be back?",
+      "gold": [
+        "SOP-01-v1.0-6.1",
+        "SOP-01-v1.0-6.2"
+      ]
+    },
+    {
+      "question": "If someone calls in about a dangerous hazard, how fast must a team be sent out, and what extra calls are required if someone got hurt or there is a blaze?",
+      "gold": [
+        "SOP-03-v1.1-2.2",
+        "SOP-03-v1.1-3.2"
+      ]
+    },
+    {
+      "question": "When we see weeping fluid around a transformer porcelain insulator or notice the breather crystals have turned pink, what repairs are needed?",
+      "gold": [
+        "GUIDE-01-v1.0-3.T2",
+        "GUIDE-01-v1.0-3.T4"
+      ]
+    },
+    {
+      "question": "After checking a meter suspected of stealing power, what are the exact four results we can log in the system?",
+      "gold": [
+        "SOP-04-v1.0-5.1"
+      ]
+    },
+    {
+      "question": "What happens to a call-in fault ticket if the desk agent cannot figure out which bucket to put it into?",
+      "gold": [
+        "SOP-01-v1.0-3.2"
+      ]
+    },
+    {
+      "question": "How far ahead of a scheduled maintenance shutoff do regular households have to be warned?",
+      "gold": [
+        "STD-01-v1.0-4.1",
+        "SOP-06-v1.0-2.1"
+      ]
+    }
+  ],
+  "unanswerable": [
+    "What exact colour does fresh silica gel start out as before it absorbs moisture?",
+    "How long must a hazard report stay open before a human supervisor is allowed to close it?",
+    "How long do we wait for a customer to answer the door before marking a meter check as access denied?",
+    "How many years of past usage data must we pull up when reviewing a suspected bypassed meter?",
+    "What is the maximum dollar value of damage caused by a fallen conductor before the control room supervisor has to notify senior management?",
+    "How many control room operators work on a single shift to handle incoming fault messages?"
+  ]
+}

@@ -1,11 +1,17 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
-
+from fastapi.responses import PlainTextResponse
+from app.core import metrics
 from app.core.security import require_role
 from app.retrieval.dense import MODEL_NAME
 from app.retrieval.pipeline import ANSWER_AT_OR_ABOVE, REFUSE_BELOW
 from app.retrieval.rerank import RERANK_MODEL
 
 router = APIRouter(tags=["ops"])
+
+@router.get("/metrics", response_class=PlainTextResponse)
+def prometheus_metrics(request: Request):
+    s = request.app.state
+    return metrics.render(s.index_version, type(s.llm).__name__)
 
 
 @router.get("/health")          # alive?
