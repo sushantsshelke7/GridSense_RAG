@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from app.generation.judge import make_judge
 from fastapi import FastAPI
-
+from app.retrieval.rewrite import make_rewriter
 from app.api import health
 from app.api.v1 import router as v1_router
 from app.core.errors import register_error_handlers
@@ -29,8 +29,9 @@ def build_catalog(chunks: list[dict]) -> list[dict]:
 async def lifespan(app: FastAPI):
     # Load everything once at startup, not per request. A failure here stops the service early.
     chunks = load_chunks(CHUNKS_PATH)
-    app.state.retriever = KnowledgeRetriever(str(CHUNKS_PATH))
-    app.state.llm = make_llm()   # TODO: swap for a real provider once we have a key
+    llm = make_llm()
+    app.state.llm = llm
+    app.state.retriever = KnowledgeRetriever(str(CHUNKS_PATH), rewriter=make_rewriter(llm))
     app.state.judge = make_judge(app.state.llm)
     app.state.documents = build_catalog(chunks)
     app.state.index_version = "chunks-" + hashlib.sha256(CHUNKS_PATH.read_bytes()).hexdigest()[:8]
