@@ -31,6 +31,7 @@ async def lifespan(app: FastAPI):
     chunks = load_chunks(CHUNKS_PATH)
     app.state.retriever = KnowledgeRetriever(str(CHUNKS_PATH))
     app.state.llm = make_llm()   # TODO: swap for a real provider once we have a key
+    app.state.judge = make_judge(app.state.llm)
     app.state.documents = build_catalog(chunks)
     app.state.index_version = "chunks-" + hashlib.sha256(CHUNKS_PATH.read_bytes()).hexdigest()[:8]
     yield

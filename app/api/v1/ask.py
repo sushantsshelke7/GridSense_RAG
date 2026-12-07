@@ -15,7 +15,7 @@ def ask(body: AskRequest, request: Request,
     # plain `def`, not `async def`: retrieval and reranking are CPU-bound,
     # so FastAPI runs this in a thread pool instead of blocking the event loop.
     s = request.app.state
-    a = answer_question(s.retriever, s.llm, body.question)
+    a = answer_question(s.retriever, s.llm, body.question, judge=s.judge)    
     return AskResponse(
         question=a.question, answer=a.answer, refused=a.refused, citations=a.citations,
         zone=a.zone, top_score=a.top_score if math.isfinite(a.top_score) else None,
