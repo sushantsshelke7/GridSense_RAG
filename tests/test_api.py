@@ -93,3 +93,11 @@ def test_metrics_exposes_counts_and_version(client):
     assert r.status_code == 200
     assert "knowledge_requests_total" in r.text
     assert "knowledge_info{" in r.text
+
+
+def test_ui_root_served_when_built(client):
+    from pathlib import Path
+    if Path("ui/dist/index.html").is_file():
+        r = client.get("/")
+        assert r.status_code == 200
+        assert "text/html" in r.headers["content-type"]

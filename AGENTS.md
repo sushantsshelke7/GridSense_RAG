@@ -14,7 +14,7 @@ Context and operational guardrails for engineers and coding agents working in `s
 - `data/documents/`: 9 synthetic PDFs (the only corpus). `data/chunks.jsonl`: 73 parsed chunks.
 - `data/eval/`: `retrieval_questions.json` + `unanswerable_questions.json` (dev: 24+8), `heldout_questions.json` (seen: 8+6), `heldout2_questions.json` (seen: 8+5), `heldout3_questions.json` (clean: 8+6), and run outputs (`all_run.json`, etc.).
 - `docs/decisions/`: `001-retrieval-design.md`, `002-llm-provider.md`, `003-limits-and-tradeoffs.md`, plus `docs/index-card-and-runbook.md`.
-- `tests/`: Offline pytest suite (58 tests using `FakeLLM` / stubs; `LLM_API_KEY=""`).
+- `tests/`: Offline pytest suite (59 tests using `FakeLLM` / stubs; `LLM_API_KEY=""`).
 
 ## Validated Design Invariants (Do Not Break)
 1. **Ingestion**: Stripping headers/footers, parsing `Document X | Version | Effective | Status`, 1 chunk per numbered clause, `GUIDE-01` table rebuilt as 4 row chunks (`3.T1`–`3.T4`), `embed_text` prefix `"{doc_id} v{version} ({title}) | Section {n}: {title}\n{clause} {text}"`. Expect **73 chunks**.

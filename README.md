@@ -5,10 +5,18 @@ Cited answers from GridSense SOPs, guides, and standards, or an explicit refusal
 ## Run
 ```powershell
 copy .env.example .env         # set LLM_PROVIDER=groq, LLM_API_KEY, LLM_MODEL=openai/gpt-oss-120b, JWT_SECRET
-$env:JWT_SECRET = "<32+ chars>"
-uvicorn app.main:app --port 8000
-pytest -q                      # 58 offline tests (uses FakeLLM, no API calls)
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+.\.venv\Scripts\python.exe -m pytest -q   # 59 offline tests (uses FakeLLM, no API calls)
 ```
+
+## React JS UI (`ui/`)
+- **Served by FastAPI** (after `npm run build` in `ui/` or inside Docker): open `http://localhost:8000/`
+- **Dev server (hot reload)**:
+  ```powershell
+  cd ui; npm install; npm run dev
+  ```
+  Open `http://localhost:5173` (proxies `/api`, `/health`, `/ready`, `/model-info`, `/metrics` to `127.0.0.1:8000`).
+- Mint a dev JWT for the UI: `.\.venv\Scripts\python.exe scripts\09_make_token.py engineer` (or `admin` for uploads).
 
 ## Endpoints (`/api/v1` unless noted)
 - `POST /api/v1/ask` (`engineer`, `operator`) — verified answer with citations and provenance (`index_version`, `llm`, `zone`)
