@@ -36,18 +36,28 @@ class KnowledgeRetriever:
         """Build a new index WITHOUT touching the live one (reuses the loaded embedding model)."""
         return HybridRetriever(DenseIndex(chunks, model=self.hybrid.dense.model), BM25Index(chunks))
 
-    def retrieve(self, query: str, k: int = 3, status: str | None = "current") -> Retrieval:
+    def retrieve(self, query: str, k: int = 3, status: str | None = "current",
+                 filters: dict | None = None) -> Retrieval:
         hybrid = self.hybrid   # read once: a document upload may swap the index at any moment
-        shortlist = hybrid.search(query, k=self.pool, status=status)
+        eff_status = filters.get("status", status) if filters else status
+        shortlist = hybrid.search(query, k=self.pool, status=eff_status)
         queries, rewritten = [query], None
         if self.rewriter:
             rw = self.rewriter(query)
             if rw != query:
                 rewritten = rw
                 queries.append(rw)
-                extra = hybrid.search(rw, k=self.pool, status=status)
+                extra = hybrid.search(rw, k=self.pool, status=eff_status)
                 shortlist = rrf_fuse([shortlist, extra], top_k=self.pool)
         chunks = [c for c, _ in shortlist]
+        if filters:
+            doc_id = filters.get("doc_id")
+            doc_type = filters.get("doc_type")
+            chunks = [
+                c for c in chunks
+                if (not doc_id or c["doc_id"] == doc_id)
+                and (not doc_type or c["doc_type"] == doc_type)
+            ]
         if not chunks:
             return Retrieval(query, [], float("-inf"), "refuse", rewritten)
         # Score against the original AND the rewrite; keep the best score per chunk.

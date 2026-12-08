@@ -7,8 +7,13 @@ class DocumentOut(BaseModel):
     version: str
     status: str
     effective_date: str
+    effective: str
     source_file: str
     chunks: int
+
+
+class DocumentListOut(BaseModel):
+    items: list[DocumentOut]
 
 
 class IngestOut(BaseModel):

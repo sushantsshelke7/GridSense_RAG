@@ -14,7 +14,8 @@ from app.core.errors import register_error_handlers
 from app.generation.faithfulness import make_checker
 from app.generation.judge import make_judge
 from app.generation.llm import FakeLLM, make_llm
-from app.ingestion.service import build_catalog, index_version
+from app.ingestion.parse import parse_all
+from app.ingestion.service import build_catalog, index_version, write_chunks_atomic
 from app.retrieval.dense import load_chunks
 from app.retrieval.pipeline import KnowledgeRetriever
 from app.retrieval.rewrite import make_rewriter
@@ -25,6 +26,8 @@ async def lifespan(app: FastAPI):
     # Load everything once at startup, not per request. A failure here stops the service early.
     chunks_path = Path(os.getenv("KNOWLEDGE_CHUNKS_PATH", "data/chunks.jsonl"))
     docs_dir = Path(os.getenv("KNOWLEDGE_DOCS_DIR", "data/documents"))
+    if not chunks_path.exists():
+        write_chunks_atomic(chunks_path, parse_all(docs_dir))
     chunks = load_chunks(chunks_path)
     llm = make_llm()
     app.state.llm = llm

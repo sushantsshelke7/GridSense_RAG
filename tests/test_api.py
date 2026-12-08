@@ -53,7 +53,10 @@ def test_ask_answers_with_citation(client):
     assert r.status_code == 200
     body = r.json()
     assert not body["refused"]
+    assert body["reason"] is None
     assert body["citations"] and body["index_version"].startswith("chunks-")
+    c0 = body["citations"][0]
+    assert {"document", "score", "snippet", "section", "page"} <= set(c0)
 
 
 def test_ask_refuses_out_of_scope(client):
@@ -61,7 +64,7 @@ def test_ask_refuses_out_of_scope(client):
                     headers=token("operator"))
     assert r.status_code == 200
     body = r.json()
-    assert body["refused"] and body["citations"] == []
+    assert body["refused"] and body["reason"] and body["citations"] == []
 
 
 def test_unknown_route_uses_envelope(client):
@@ -73,8 +76,10 @@ def test_unknown_route_uses_envelope(client):
 def test_documents_lists_both_sop02_versions(client):
     r = client.get("/api/v1/documents", headers=token("engineer"))
     assert r.status_code == 200
-    sop02 = {d["version"]: d["status"] for d in r.json() if d["doc_id"] == "SOP-02"}
+    items = r.json()["items"]
+    sop02 = {d["version"]: d["status"] for d in items if d["doc_id"] == "SOP-02"}
     assert sop02 == {"1.0": "superseded", "2.0": "current"}
+    assert all("effective" in d for d in items)
 
 
 def test_model_info_and_index_info(client):

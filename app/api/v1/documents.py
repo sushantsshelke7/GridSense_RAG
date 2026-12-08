@@ -4,15 +4,15 @@ from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, 
 
 from app.core.security import require_role
 from app.ingestion.service import MAX_BYTES, IngestError, build_catalog, index_version, ingest_pdf
-from app.schemas.documents import DocumentOut, IngestOut
+from app.schemas.documents import DocumentListOut, IngestOut
 
 router = APIRouter(tags=["documents"])
 log = logging.getLogger("knowledge")
 
 
-@router.get("/documents", response_model=list[DocumentOut])
+@router.get("/documents", response_model=DocumentListOut)
 def list_documents(request: Request, user=Depends(require_role("engineer", "admin"))):
-    return request.app.state.documents
+    return {"items": request.app.state.documents}
 
 
 @router.post("/documents", response_model=IngestOut)

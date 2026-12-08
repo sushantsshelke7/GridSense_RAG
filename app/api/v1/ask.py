@@ -17,8 +17,9 @@ log = logging.getLogger("knowledge")
 
 def _response(a, s) -> AskResponse:
     return AskResponse(
-        question=a.question, answer=a.answer, refused=a.refused, citations=a.citations,
-        zone=a.zone, top_score=a.top_score if math.isfinite(a.top_score) else None,
+        question=a.question, answer=a.answer, refused=a.refused, reason=a.reason,
+        citations=a.citations, zone=a.zone,
+        top_score=a.top_score if math.isfinite(a.top_score) else None,
         notes=a.notes, index_version=s.index_version, llm=type(s.llm).__name__,
     )
 
@@ -29,7 +30,8 @@ def ask(body: AskRequest, request: Request,
     # plain `def`, not `async def`: retrieval, reranking and LLM calls block,
     # so FastAPI runs this in a thread pool instead of freezing the event loop.
     s = request.app.state
-    a = answer_question(s.retriever, s.llm, body.question, judge=s.judge, checker=s.checker)
+    a = answer_question(s.retriever, s.llm, body.question, judge=s.judge, checker=s.checker,
+                        filters=body.filters)
     return _response(a, s)
 
 

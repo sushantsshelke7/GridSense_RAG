@@ -22,7 +22,7 @@ def build_catalog(chunks: list[dict]) -> list[dict]:
         d = docs.setdefault((c["doc_id"], c["version"]), {
             "doc_id": c["doc_id"], "title": c["doc_title"], "version": c["version"],
             "status": c["status"], "effective_date": c["effective_date"],
-            "source_file": c["source_file"], "chunks": 0})
+            "effective": c["effective_date"], "source_file": c["source_file"], "chunks": 0})
         d["chunks"] += 1
     return sorted(docs.values(), key=lambda d: (d["doc_id"], d["version"]))
 
@@ -54,9 +54,29 @@ def merge_chunks(existing: list[dict], new: list[dict]):
 
 
 def write_chunks_atomic(path: Path, chunks: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(str(path) + ".tmp")
     tmp.write_text("\n".join(json.dumps(c, ensure_ascii=False) for c in chunks), encoding="utf-8")
     os.replace(tmp, path)
+
+
+def _writable_target_dir(docs_dir: Path, chunks_path: Path) -> Path:
+    """Use docs_dir if writable; fall back to a writable uploads folder if docs_dir is mounted :ro."""
+    override = os.getenv("KNOWLEDGE_UPLOAD_DIR")
+    if override:
+        p = Path(override)
+        p.mkdir(parents=True, exist_ok=True)
+        return p
+    try:
+        docs_dir.mkdir(parents=True, exist_ok=True)
+        probe = docs_dir / f".probe-{uuid.uuid4().hex}"
+        probe.write_bytes(b"")
+        probe.unlink(missing_ok=True)
+        return docs_dir
+    except OSError:
+        fallback = chunks_path.parent / "uploads"
+        fallback.mkdir(parents=True, exist_ok=True)
+        return fallback
 
 
 def ingest_pdf(retriever, data: bytes, filename: str, docs_dir: Path, chunks_path: Path) -> dict:
@@ -68,8 +88,8 @@ def ingest_pdf(retriever, data: bytes, filename: str, docs_dir: Path, chunks_pat
     if len(data) > MAX_BYTES:
         raise IngestError("file is larger than 5 MB")
 
-    docs_dir.mkdir(parents=True, exist_ok=True)
-    tmp = docs_dir / f".upload-{uuid.uuid4().hex}.pdf"
+    target_dir = _writable_target_dir(docs_dir, chunks_path)
+    tmp = target_dir / f".upload-{uuid.uuid4().hex}.pdf"
     tmp.write_bytes(data)
     try:
         try:
@@ -90,7 +110,7 @@ def ingest_pdf(retriever, data: bytes, filename: str, docs_dir: Path, chunks_pat
             merged, superseded = merge_chunks(existing, new)
             hybrid = retriever.build_hybrid(merged)        # 1. build (live index untouched)
             write_chunks_atomic(chunks_path, merged)       # 2. persist
-            os.replace(tmp, docs_dir / name)               # 3. keep the source file
+            os.replace(tmp, target_dir / name)             # 3. keep the source file
             retriever.chunks, retriever.hybrid = merged, hybrid   # 4. swap
         status = next(c["status"] for c in merged if c["doc_id"] == doc_id and c["version"] == version)
         return {"doc_id": doc_id, "version": version, "status": status, "chunks": len(new),

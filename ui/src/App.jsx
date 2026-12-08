@@ -89,7 +89,7 @@ export default function App() {
         setDocsError(`${data.code || res.status}: ${data.message || "failed to load documents"}`);
         return;
       }
-      setDocs(data);
+      setDocs(Array.isArray(data) ? data : (data.items || []));
     } catch (e) {
       setDocsError(String(e));
     }

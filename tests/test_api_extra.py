@@ -40,7 +40,7 @@ def upload(client, data, role="admin", name="sop09.pdf"):
 
 
 def versions(client, doc_id):
-    docs = client.get("/api/v1/documents", headers=token("engineer")).json()
+    docs = client.get("/api/v1/documents", headers=token("engineer")).json()["items"]
     return {d["version"]: (d["status"], d["chunks"]) for d in docs if d["doc_id"] == doc_id}
 
 
