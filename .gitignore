@@ -1,7 +1,9 @@
-﻿.venv/
+.venv/
 __pycache__/
 .env
 *.faiss
 scripts/pdf_dump.txt
 .pytest_cache/
 data/cache/
+ui/node_modules/
+ui/dist/

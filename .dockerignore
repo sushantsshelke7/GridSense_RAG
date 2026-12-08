@@ -11,5 +11,7 @@ data/eval/
 tests/
 scripts/
 docs/
+ui/node_modules/
+ui/dist/
 README.md
 AGENTS.md
