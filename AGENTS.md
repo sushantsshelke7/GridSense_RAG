@@ -24,11 +24,13 @@ Context and operational guardrails for engineers and coding agents working in `s
    - Top rerank score `>= 0.0` -> `answer`; `< -9.0` -> `refuse`; `-9.0 <= score < 0.0` -> `check` (LLM judge `YES`/`NO`).
    - Any judge error, unclear reply, missing/invalid citation, or faithfulness failure after 1 repair attempt fails closed with exact refusal string `"I cannot find this in the provided documents."`.
 5. **Prompt & Verification**:
-   - Passages wrapped in `<passages>...</passages>`, literal `<passages>`/`</passages>` stripped from chunk text.
+   - Passages wrapped in `<passages>...</passages>` and questions in `<question>...</question>`; `<passages>`/`<question>` tags stripped case-insensitively.
    - `normalize_citations` converts `【1】`, `[1, 2]`, and `\u202f`/`\u00a0` before `verify()`.
-6. **API**:
+   - Live prompt-injection probe script: `scripts/23_redteam_injection.py` (`3/3` pass against `GroqLLM`).
+6. **API & Team Contracts (`contracts/api/knowledge.yaml`)**:
    - Use plain `def` (not `async def`) on blocking endpoints (`/ask`, `/ask/stream`, `/documents`).
-   - Roles: `/ask` and `/ask/stream` allow `engineer`, `operator` (reject `admin` with 403); `GET /documents` allows `engineer`, `admin`; `POST /documents` allows `admin` only.
+   - Roles: `/ask` and `/ask/stream` allow `engineer`, `operator` (reject `admin` with 403); `GET /documents` allows `engineer`, `admin` and returns `{"items": [...]}`; `POST /documents` allows `admin` only and falls back to `KNOWLEDGE_UPLOAD_DIR` / `chunks_path.parent / "uploads"` when `KNOWLEDGE_DOCS_DIR` is mounted read-only.
+   - `AskResponse` includes `reason`, and `Citation` includes `document`, `score`, `snippet` alongside `doc_id`, `version`, `clause`, `page`, `text`.
    - `/ask/stream` emits `stage` events, one verified `answer` event, then `done` (never unverified tokens).
 
 ## Environment & Tooling Notes (Windows 11 / PowerShell 5.1)
