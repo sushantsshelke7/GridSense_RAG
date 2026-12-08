@@ -11,9 +11,14 @@ Use the formal vocabulary of utility procedures. Examples of mappings:
 - heat-scanning device / heat camera -> thermal survey, thermal scan
 - village / countryside -> rural area
 - stealing power / theft -> tampering, bypass
-- turn back on -> re-energisation
+- turn back on / put back on / restart -> re-energise, re-energisation
 - demand too high / overloaded -> transformer loading, overload
 - tripped line -> feeder trip
+- ways to reach us / how to report -> complaint channels
+- bucket / group -> category, classify
+- receipt message / confirm receipt -> acknowledgement
+- breather crystals -> silica gel saturated
+- weeping fluid / insulator -> oil seepage, bushing
 Keep every number, document code and key fact from the question.
 Output ONLY the rewritten query on one line. Do not answer the question."""
 

@@ -1,0 +1,74 @@
+{
+  "answerable": [
+    {
+      "level": 1,
+      "question": "When can the control room tell a customer an estimated time for the power coming back?",
+      "gold": ["SOP-01-v1.0-6.2"]
+    },
+    {
+      "level": 2,
+      "question": "According to the service standards document, how much warning must consumers get before a scheduled shutdown?",
+      "gold": ["STD-01-v1.0-4.1"]
+    },
+    {
+      "level": 2,
+      "question": "An earth test on a distribution transformer reads 7 ohms. Is that acceptable?",
+      "gold": ["GUIDE-01-v1.0-4.1"]
+    },
+    {
+      "level": 3,
+      "question": "When we rank outages by how long they have been going on, when does the clock start?",
+      "gold": ["SOP-01-v1.0-5.2"]
+    },
+    {
+      "level": 3,
+      "question": "A hazard complaint has had a crew sent. Can the system close it by itself afterwards?",
+      "gold": ["SOP-03-v1.1-4.2"]
+    },
+    {
+      "level": 4,
+      "question": "Which sites are treated as critical both when ranking complaints and when cutting load?",
+      "gold": ["SOP-01-v1.0-5.1", "SOP-05-v1.0-3.2"]
+    },
+    {
+      "level": 4,
+      "question": "Is our own target for getting a semi-urban area back after a trip any tighter than the permitted maximum?",
+      "gold": ["SOP-02-v2.0-5.1", "STD-01-v1.0-1.1"]
+    },
+    {
+      "level": 5,
+      "question": "A transformer is at 96% of its rating and the next feeder has room. What should we do?",
+      "gold": ["SOP-05-v1.0-1.2", "SOP-05-v1.0-2.1"]
+    },
+    {
+      "level": 5,
+      "question": "A hospital's feeder tripped a few minutes ago, nobody reported anything dangerous, and the hospital says it has no supply. How is this prioritised, and can we try a restart?",
+      "gold": ["SOP-01-v1.0-5.1", "SOP-02-v2.0-3.1"]
+    },
+    {
+      "level": 6,
+      "question": "My old printout says supply must be back in four hours everywhere after a trip. Is that still our target for a village?",
+      "gold": ["SOP-02-v2.0-5.1"]
+    },
+    {
+      "level": 6,
+      "question": "There is oil seeping around a bushing. What is the standard action?",
+      "gold": ["GUIDE-01-v1.0-3.T4"]
+    },
+    {
+      "level": 6,
+      "question": "Does a manual restart after a feeder trip need anyone's sign-off?",
+      "gold": ["SOP-02-v2.0-3.1"]
+    }
+  ],
+  "unanswerable": [
+    "How long is a transformer allowed to stay on load transferred from the neighbouring feeder?",
+    "At what loading level can we stop load shedding and restore the areas?",
+    "How many years must we keep complaint and dispatch approval records?",
+    "What is the earthing resistance limit for a substation boundary fence?",
+    "How long should a line patrol take to clear a tripped feeder before the second restart?",
+    "What is the annual revenue the utility loses to meter tampering?",
+    "What penalty does a crew leader face for reporting a hazard site clear too early?",
+    "Which languages must complaint acknowledgements be sent in?"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "answerable": [
+    {
+      "level": 1,
+      "question": "What are all the ways a customer can reach us to report a supply problem?",
+      "gold": ["SOP-01-v1.0-1.2"]
+    },
+    {
+      "level": 1,
+      "question": "A customer's complaint is too vague to fit any category. What happens to it?",
+      "gold": ["SOP-01-v1.0-3.2"]
+    },
+    {
+      "level": 2,
+      "question": "Which channels do we use to acknowledge a complaint, and how fast must we do it?",
+      "gold": ["SOP-01-v1.0-6.1"]
+    },
+    {
+      "level": 2,
+      "question": "During which hours on weekdays is planned maintenance usually scheduled?",
+      "gold": ["SOP-06-v1.0-1.1"]
+    },
+    {
+      "level": 2,
+      "question": "How long do we have to get a crew to the spot in a city after a dangerous-wire report?",
+      "gold": ["SOP-03-v1.1-3.1"]
+    },
+    {
+      "level": 3,
+      "question": "Before sending a crew to a single customer's no-supply call, what should I look at first?",
+      "gold": ["SOP-01-v1.0-4.2"]
+    },
+    {
+      "level": 3,
+      "question": "A feeder tripped and someone has reported a fallen wire on it. Can we try to put it back on?",
+      "gold": ["SOP-02-v2.0-2.2"]
+    },
+    {
+      "level": 3,
+      "question": "When we can't move load to the neighbouring feeder, what do we do about the overloaded transformer?",
+      "gold": ["SOP-05-v1.0-2.2"]
+    },
+    {
+      "level": 4,
+      "question": "For a dangerous-wire report in a city, what response time does the service standard set, and what crew arrival target does the hazard procedure set?",
+      "gold": ["STD-01-v1.0-3.1", "SOP-03-v1.1-3.1"]
+    },
+    {
+      "level": 4,
+      "question": "How does the warning we give before planned load cuts compare with the warning before planned maintenance shutdowns?",
+      "gold": ["SOP-05-v1.0-4.1", "SOP-06-v1.0-2.1"]
+    },
+    {
+      "level": 5,
+      "question": "Five customers on one feeder call in within 15 minutes, and one of them mentions sparking. How should this be treated?",
+      "gold": ["SOP-01-v1.0-4.1", "SOP-01-v1.0-2.2"]
+    },
+    {
+      "level": 5,
+      "question": "An inspection team finds nobody home at a flagged meter. What do they record, and how soon must the result be entered?",
+      "gold": ["SOP-04-v1.0-4.2", "SOP-04-v1.0-5.2"]
+    },
+    {
+      "level": 6,
+      "question": "On an urban feeder, do we still send an automatic restart signal three minutes after a trip?",
+      "gold": ["SOP-02-v2.0-3.2"]
+    },
+    {
+      "level": 6,
+      "question": "What is the target time to get supply back after a feeder trip in a city, according to the current procedure?",
+      "gold": ["SOP-02-v2.0-5.1"]
+    },
+    {
+      "level": 6,
+      "question": "A technician sees that the breather crystals have changed colour. What is the fix?",
+      "gold": ["GUIDE-01-v1.0-3.T2"]
+    }
+  ],
+  "unanswerable": [
+    "How many degrees above normal makes a connection count as a hotspot on the heat camera?",
+    "What fine does the utility have to pay if it misses the restoration time limit?",
+    "What is the target arrival time for a crew at a downed-wire call in a semi-urban area?",
+    "How soon after a clean inspection with no issue found is the same meter checked again?",
+    "Which software do we use to enter the inspection outcomes, and what does it cost per year?"
+  ]
+}

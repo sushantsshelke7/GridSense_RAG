@@ -46,11 +46,12 @@ and refusal must be reliable. `SOP-02` exists in two versions (`v1.0` superseded
 | hybrid + rerank | 0.92  | 0.96  | 0.94 |
 
 ## Refusal and verification design
-- **Three zones on top rerank score** (thresholds tuned by eye on the 32 dev questions):
+- **Three zones on top rerank score** (thresholds initially picked on the 32 dev questions, then `REFUSE_BELOW` softened on `train_extra`):
   - `>= 0.0`: `answer` zone
-  - `< -9.0`: `refuse` zone
-  - `-9.0 <= score < 0.0`: `check` zone — an LLM judge (`YES` / `NO`) decides whether the
-    passages actually state the requested fact.
+  - `< -10.0`: `refuse` zone (softened from `-9.0` after observing heavy paraphrases around `-9.6` reach the judge safely)
+  - `-10.0 <= score < 0.0`: `check` zone — an LLM judge (`YES` / `NO`) decides whether the
+    passages actually state the requested fact (including everyday synonyms).
+- **Shortlist pool**: `pool = 15` (increased from `10` on `train_extra` so paraphrased single-clause hits such as `SOP-01-v1.0-1.2` reach the reranker).
 - **Citation normalization and verification**: normalizes `[1]`, `【1】`, `[1, 2]`, and
   narrow/non-breaking spaces; requires at least one citation and rejects out-of-range
   passage numbers.
@@ -71,9 +72,15 @@ All 73 questions ran with 0 LLM errors (`134` new calls, `113` cached).
 | held-out 2 (8 + 5, seen)   | Development  | 8/8      | 8/8                     | 8/8                     | 5/5 (1.00)  | 13/13 (1.000) | 1.00  | 1.00  | 0.88  |
 | **held-out 3 (8 + 6)**     | **CLEAN**    | **4/8**  | **3/4**                 | **2/4**                 | **6/6 (1.00)** | **10/14 (0.714)** | **0.62** | **0.75** | **0.50** |
 
-Overall across all 73 questions: `69/73 = 0.945`, `25/25 = 100%` refusal accuracy on
+Overall across all 73 pre-tuning questions: `69/73 = 0.945`, `25/25 = 100%` refusal accuracy on
 unanswerable questions (zero false positives), `0` refusals triggered by the final
 faithfulness check after repair.
+
+### Post-tuning evaluation on `train_extra` (`15` answerable + `5` unanswerable)
+After freezing `held-out 3`, we added `train_extra_questions.json` (15+5) and `heldout4_questions.json` (12+8):
+- **Baseline on `train_extra`**: `13/15` answered (`12/13` cites gold), `5/5` refused, `0.900` behaviour accuracy, `Hit@3 = 0.87`, `Hit@5 = 0.87`, `MRR@3 = 0.77`.
+- **After tuning on `train_extra` (`pool=15`, `REFUSE_BELOW=-10.0`, expanded `REWRITE_SYSTEM` & `JUDGE_SYSTEM`)**: `15/15` answered (`15/15` cites gold, `12/15` cites all gold), `5/5` refused, **`1.000` behaviour accuracy**, `Hit@3 = 0.93`, `Hit@5 = 1.00`, `MRR@3 = 0.79` (`0` failures).
+- **`held-out 4 (CLEAN, 12+8)`**: Chunk IDs validated (`scripts/15_check_heldout.py`); clean run aborted mid-execution by `GroqLLM` fail-fast at Groq's 200k TPD daily limit (`537` completions cached in `data/cache/llm_cache.jsonl`). Resume with `ONLY="held-out 4" python scripts/22_eval_all.py` once quota resets.
 
 ## Clean-set (`held-out 3`) failure analysis
 Prompts, thresholds, and questions were NOT changed after running `held-out 3`.

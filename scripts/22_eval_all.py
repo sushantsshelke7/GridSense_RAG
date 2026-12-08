@@ -53,7 +53,13 @@ SETS = {
 }
 if (E / "heldout3_questions.json").exists():
     h3 = load("heldout3_questions.json")
-    SETS["held-out 3 (CLEAN)"] = (h3["answerable"], h3["unanswerable"])
+    SETS["held-out 3 (seen)"] = (h3["answerable"], h3["unanswerable"])
+if (E / "train_extra_questions.json").exists():
+    te = load("train_extra_questions.json")
+    SETS["train_extra (tuning)"] = (te["answerable"], te["unanswerable"])
+if (E / "heldout4_questions.json").exists():
+    h4 = load("heldout4_questions.json")
+    SETS["held-out 4 (CLEAN)"] = (h4["answerable"], h4["unanswerable"])
 
 only = os.getenv("ONLY")
 if only:

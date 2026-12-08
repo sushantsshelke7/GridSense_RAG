@@ -11,7 +11,7 @@ from app.retrieval.sparse import BM25Index
 # PROVISIONAL thresholds, picked by eye from the dev questions.
 # Re-fit and validate on a separate question set (see decision record 001).
 ANSWER_AT_OR_ABOVE = 0.0
-REFUSE_BELOW = -9.0
+REFUSE_BELOW = -10.0
 
 
 @dataclass
@@ -24,7 +24,7 @@ class Retrieval:
 
 
 class KnowledgeRetriever:
-    def __init__(self, chunks_path: str = "data/chunks.jsonl", pool: int = 10, rewriter=None):
+    def __init__(self, chunks_path: str = "data/chunks.jsonl", pool: int = 15, rewriter=None):
         chunks = load_chunks(chunks_path)
         self.chunks = chunks
         self.hybrid = HybridRetriever(DenseIndex(chunks), BM25Index(chunks))
