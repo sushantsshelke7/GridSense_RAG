@@ -33,3 +33,27 @@ def test_different_prompt_is_a_miss(tmp_path):
     llm.complete("s", "u1")
     llm.complete("s", "u2")
     assert inner.calls == 2
+
+
+def test_groq_fails_fast_on_daily_quota(monkeypatch):
+    import pytest
+    from app.generation.llm import GroqLLM
+
+    class Resp:
+        status_code = 429
+        ok = False
+        headers = {"retry-after": "10"}
+        text = '{"error":{"message":"Rate limit reached for tokens per day (TPD)"}}'
+
+    calls = 0
+
+    def fake_post(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return Resp()
+
+    g = GroqLLM(model="openai/gpt-oss-120b", api_key="test-key", max_retries=4)
+    monkeypatch.setattr(g._requests, "post", fake_post)
+    with pytest.raises(RuntimeError, match="rate limit"):
+        g.complete("sys", "usr")
+    assert calls == 1

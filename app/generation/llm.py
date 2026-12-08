@@ -63,15 +63,17 @@ class GroqLLM:
                     raise
                 time.sleep(2 ** (attempt + 1))
                 continue
-            if r.status_code in self.RETRY_CODES and not last:
+            if r.status_code in self.RETRY_CODES:
                 try:
                     wait = float(r.headers.get("retry-after", ""))
                 except ValueError:
                     wait = 2 ** (attempt + 1)
-                if wait > 60:   # a daily/hourly quota, not a short burst: retrying is pointless
-                    raise RuntimeError(f"Groq rate limit, retry in about {wait:.0f}s: {r.text[:250]}")
-                time.sleep(min(wait, 30))
-                continue
+                body_lower = r.text.lower()
+                if wait > 60 or "tokens per day" in body_lower or "tpd" in body_lower:
+                    raise RuntimeError(f"Groq daily/long rate limit, retry in about {wait:.0f}s: {r.text[:250]}")
+                if not last:
+                    time.sleep(min(wait, 30))
+                    continue
             if not r.ok:
                 raise RuntimeError(f"Groq HTTP {r.status_code}: {r.text[:300]}")
             # An empty reply becomes "" -> verifier sees no citation -> refusal.

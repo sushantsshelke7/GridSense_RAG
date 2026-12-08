@@ -75,3 +75,21 @@ def test_documents_lists_both_sop02_versions(client):
     assert r.status_code == 200
     sop02 = {d["version"]: d["status"] for d in r.json() if d["doc_id"] == "SOP-02"}
     assert sop02 == {"1.0": "superseded", "2.0": "current"}
+
+
+def test_model_info_and_index_info(client):
+    assert client.get("/model-info").status_code == 401
+    r1 = client.get("/model-info", headers=token("operator"))
+    r2 = client.get("/index-info", headers=token("operator"))
+    assert r1.status_code == 200 and r2.status_code == 200
+    assert r1.json() == r2.json()
+    body = r1.json()
+    assert body["chunks"] == 73 and body["llm"] == "FakeLLM"
+    assert set(body["thresholds"]) == {"answer_at_or_above", "refuse_below"}
+
+
+def test_metrics_exposes_counts_and_version(client):
+    r = client.get("/metrics")
+    assert r.status_code == 200
+    assert "knowledge_requests_total" in r.text
+    assert "knowledge_info{" in r.text

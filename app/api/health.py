@@ -5,6 +5,7 @@ from app.core.security import require_role
 from app.retrieval.dense import MODEL_NAME
 from app.retrieval.pipeline import ANSWER_AT_OR_ABOVE, REFUSE_BELOW
 from app.retrieval.rerank import RERANK_MODEL
+from app.schemas.health import HealthOut, ModelInfoOut, ReadyOut
 
 router = APIRouter(tags=["ops"])
 
@@ -14,20 +15,20 @@ def prometheus_metrics(request: Request):
     return metrics.render(s.index_version, type(s.llm).__name__)
 
 
-@router.get("/health")          # alive?
+@router.get("/health", response_model=HealthOut)          # alive?
 def health():
     return {"status": "ok"}
 
 
-@router.get("/ready")           # usable? (index and models loaded)
+@router.get("/ready", response_model=ReadyOut)           # usable? (index and models loaded)
 def ready(request: Request):
     if getattr(request.app.state, "retriever", None) is None:
         raise HTTPException(status_code=503, detail="index not loaded")
     return {"status": "ready"}
 
 
-@router.get("/model-info")
-@router.get("/index-info")      # the brief says /index-info, the README says /model-info
+@router.get("/model-info", response_model=ModelInfoOut)
+@router.get("/index-info", response_model=ModelInfoOut)      # the brief says /index-info, the README says /model-info
 def model_info(request: Request, user=Depends(require_role("operator", "engineer", "admin"))):
     s = request.app.state
     return {
