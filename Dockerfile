@@ -13,7 +13,7 @@ COPY app ./app
 COPY data/documents ./data/documents
 COPY data/chunks.jsonl ./data/chunks.jsonl
 COPY --from=ui-build /ui/dist ./ui/dist
-RUN useradd -m appuser && chown -R appuser /app
+RUN useradd -m appuser && mkdir -p /app/index && chown -R appuser /app
 USER appuser
 EXPOSE 8000
 HEALTHCHECK --interval=15s --retries=5 CMD python -c "import urllib.request as u; u.urlopen('http://localhost:8000/health')"
