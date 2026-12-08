@@ -1,9 +1,9 @@
-﻿# 003: Known limits and deliberate trade-offs
-- Streaming sends stages, then one verified answer, never unverified tokens.
-- POST /documents is idempotent by (doc_id, version); a newer version supersedes older current ones.
-- Ingest parser supports only the numbered-clause format; a paragraph fallback chunker is not built.
-- Faithfulness check is an LLM judge and can be wrong both ways; it caused over-refusals,
-  reduced by a one-shot repair loop.
-- Injection defence: passages are data, tags stripped from document text, faithfulness check;
-  tested for structure only, not live model behaviour.
-- Free-tier Groq limits: 200k tokens per day; evaluation uses a disk cache.
+# 003: Known limits and deliberate trade-offs
+- **Synthetic corpus & small eval sets**: 9 one-page synthetic PDFs (73 chunks); dev (32), seen held-out 1 (14) and 2 (13), and clean held-out 3 (14) total 73 questions. Small set sizes mean each question shifts percentages by ~7 points on held-out sets; results do not transfer directly to real utility corpora.
+- **Tuned thresholds vs clean generalization**: Score thresholds (`>= 0.0` answer, `< -9.0` refuse) and rewrite prompt examples were tuned on dev/seen sets. On the clean `held-out 3` set, refusal accuracy held at `6/6` (`1.00`), while heavy paraphrases (`"bucket"` vs `"category"`, `"weeping fluid"`) caused over-refusals (`4/8` answered, `0.714` behaviour accuracy).
+- **Parser scope**: `app/ingestion/parse.py` supports only the GridSense numbered-clause PDF layout (`Document X | Version | Effective | Status`, numbered sections/clauses, and the 3-column `GUIDE-01` table); a generic fallback chunker is not built, and non-matching uploads return HTTP 422.
+- **Streaming**: `GET /api/v1/ask/stream` emits `stage` events and then one verified `answer` event (never unverified streaming tokens).
+- **Ingestion**: `POST /api/v1/documents` is idempotent by `(doc_id, version)`; uploading a newer version atomically rebuilds the hybrid index and marks older current versions `superseded`.
+- **Faithfulness & repair**: The LLM faithfulness auditor can both miss subtle unsupported claims and over-reject valid paraphrases; a single repair attempt balances safety against over-refusal.
+- **Prompt injection**: Passages are fenced in `<passages>...</passages>`, literal `<passages>` / `</passages>` tags are stripped from chunk text, and the system prompt treats retrieved text as data; tested structurally offline (`tests/test_injection.py`), not via live red-team model runs.
+- **Free-tier Groq quota**: 200k tokens/day per organization; evaluation scripts wrap `GroqLLM` in `CachedLLM` and fail on any LLM error (`Strict`) so quota exhaustion cannot be miscounted as a refusal.

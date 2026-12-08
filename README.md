@@ -1,26 +1,35 @@
-﻿# Knowledge service (RAG)
+# Knowledge service (RAG)
 
-Cited answers from GridSense SOPs, guides and standards, or an explicit refusal.
+Cited answers from GridSense SOPs, guides, and standards, or an explicit refusal.
 
 ## Run
-    $env:JWT_SECRET = "<32+ chars>"
-    uvicorn app.main:app          # copy .env.example to .env and set LLM_API_KEY, LLM_PROVIDER, LLM_MODEL
-    pytest -q                     # tests use a fake LLM, no API calls
+```powershell
+copy .env.example .env         # set LLM_PROVIDER=groq, LLM_API_KEY, LLM_MODEL=openai/gpt-oss-120b, JWT_SECRET
+$env:JWT_SECRET = "<32+ chars>"
+uvicorn app.main:app --port 8000
+pytest -q                      # 58 offline tests (uses FakeLLM, no API calls)
+```
 
-## Endpoints (/api/v1 unless noted)
-- POST /ask, GET /ask/stream (SSE: stage events, one verified answer, done) - roles engineer, operator
-- GET /documents (engineer, admin), POST /documents (admin; PDF upload, idempotent by doc_id+version)
-- /health, /ready, /model-info, /index-info (authenticated), /metrics (public: counts and version only)
+## Endpoints (`/api/v1` unless noted)
+- `POST /api/v1/ask` (`engineer`, `operator`) — verified answer with citations and provenance (`index_version`, `llm`, `zone`)
+- `GET /api/v1/ask/stream` (`engineer`, `operator`) — SSE `stage` events, one verified `answer`, then `done`
+- `GET /api/v1/documents` (`engineer`, `admin`) — indexed document versions and status (`current` / `superseded`)
+- `POST /api/v1/documents` (`admin`) — PDF upload, idempotent by `(doc_id, version)`, newer version supersedes older
+- `GET /health` (public), `GET /ready` (public, 503 if not loaded), `GET /model-info` & `GET /index-info` (authenticated), `GET /metrics` (public Prometheus text)
 
 ## Pipeline
-parse -> clause chunks + metadata -> dense (bge-small) + BM25 -> RRF -> LLM query rewrite
--> cross-encoder rerank (best of original and rewrite) -> zones (answer / check / refuse)
--> judge (check zone) -> generate with citations -> citation verify -> faithfulness check
-(one repair attempt) -> answer or refusal. Every failure path refuses (fail closed).
+`parse -> clause chunks + metadata -> dense (bge-small) + BM25 -> RRF (k=60) -> LLM query rewrite -> cross-encoder rerank (ms-marco-MiniLM-L-6-v2, max of orig & rewrite) -> zones (>=0 answer, <-9 refuse, else check) -> LLM judge -> generate with [n] citations -> normalize & verify -> LLM faithfulness check (1 repair) -> answer or refusal`
+
+Every failure path fails closed (`"I cannot find this in the provided documents."`).
 
 ## Evaluation
-`python scripts/22_eval_all.py` (dev, held-out 1-3). Only held-out 3 is clean. Small sets
-(about 14 questions each): indications, not measurements. Data is synthetic.
+`python scripts/22_eval_all.py` runs 73 questions (`dev`: 32, `held-out 1`: 14, `held-out 2`: 13, `held-out 3 (CLEAN)`: 14) with `CachedLLM` and `Strict` error checking:
+- **Clean set (`held-out 3`, 14 q)**: `4/8` answerable answered (`3/4` cites gold, `2/4` cites all gold), `6/6` unanswerable refused (`1.00`), behaviour accuracy `0.714`, `Hit@3 = 0.62`, `Hit@5 = 0.75`, `MRR@3 = 0.50`.
+- **Development / seen sets (59 q)**: `40/40` answerable answered, `19/19` unanswerable refused (`1.000` behaviour accuracy; optimistic because thresholds/rewrite prompts were tuned on them).
 
 ## Docs
-docs/decisions/ (001 retrieval and refusal, 002 LLM provider, 003 limits), docs/index-card-and-runbook.md
+- [docs/decisions/001-retrieval-design.md](docs/decisions/001-retrieval-design.md)
+- [docs/decisions/002-llm-provider.md](docs/decisions/002-llm-provider.md)
+- [docs/decisions/003-limits-and-tradeoffs.md](docs/decisions/003-limits-and-tradeoffs.md)
+- [docs/index-card-and-runbook.md](docs/index-card-and-runbook.md)
+- [AGENTS.md](AGENTS.md)
