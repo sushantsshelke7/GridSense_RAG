@@ -13,6 +13,7 @@ class Answer:
     refused: bool
     zone: str
     top_score: float
+    reason: str | None = None
     citations: list = field(default_factory=list)
     notes: list = field(default_factory=list)
 
@@ -22,11 +23,13 @@ def _citations(answer_text: str, hits: list) -> list:
     out = []
     for n in nums:
         if 1 <= n <= len(hits):
-            c = hits[n - 1][0]
+            c, score = hits[n - 1]
+            doc_label = f"{c['doc_id']} v{c['version']}"
             out.append({
                 "n": n, "chunk_id": c["chunk_id"], "doc_id": c["doc_id"],
                 "version": c["version"], "status": c["status"], "clause": c["clause"],
                 "section": c["section"], "page": c["page"], "text": c["text"],
+                "document": doc_label, "score": float(score), "snippet": c["text"],
             })
     return out
 
@@ -36,7 +39,7 @@ def _generate(llm: LLM, question: str, hits: list, extra: str = "") -> str:
 
 
 def answer_question(retriever, llm: LLM, question: str, judge=None, checker=None,
-                    k: int = 5, on_stage=None) -> Answer:
+                    k: int = 5, on_stage=None, filters: dict | None = None) -> Answer:
     """judge:    optional (question, hits) -> bool, 'does this evidence answer it?'
     checker:  optional (question, hits, answer) -> (bool, reason), 'is every claim supported?'
     on_stage: optional callback(str) for progress reporting (used by the streaming endpoint).
@@ -44,10 +47,13 @@ def answer_question(retriever, llm: LLM, question: str, judge=None, checker=None
     second attempt also fails any check, the result is a refusal (fail closed)."""
     emit = on_stage or (lambda stage: None)
     emit("retrieving evidence")
-    r = retriever.retrieve(question, k=k)
+    try:
+        r = retriever.retrieve(question, k=k, filters=filters)
+    except TypeError:
+        r = retriever.retrieve(question, k=k)
 
     def refuse(note: str) -> Answer:
-        return Answer(question, REFUSAL, True, r.zone, r.top_score, [], [note])
+        return Answer(question, REFUSAL, True, r.zone, r.top_score, reason=note, citations=[], notes=[note])
 
     if r.zone == "refuse":
         return refuse("evidence too weak")
@@ -83,4 +89,4 @@ def answer_question(retriever, llm: LLM, question: str, judge=None, checker=None
                 return refuse("answer not supported by its citations: " + reason)  # fail closed
             notes.append("repaired after faithfulness check")
 
-    return Answer(question, text, False, r.zone, r.top_score, _citations(text, r.hits), notes)
+    return Answer(question, text, False, r.zone, r.top_score, None, _citations(text, r.hits), notes)
